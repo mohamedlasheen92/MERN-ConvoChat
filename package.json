@@ -1,0 +1,12 @@
+{
+  "name": "convochat",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "build": "npm install --prefix backend && npm install --prefix client && npm run build --prefix client",
+    "start": "npm run start:prod --prefix backend"
+  },
+  "author": "",
+  "license": "ISC",
+  "description": ""
+}
