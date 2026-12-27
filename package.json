@@ -4,9 +4,15 @@
   "main": "index.js",
   "scripts": {
     "build": "npm install --prefix backend && npm install --prefix client && npm run build --prefix client",
-    "start": "npm run start:prod --prefix backend"
+    "start": "npm run start:dev --prefix backend"
   },
   "author": "",
   "license": "ISC",
-  "description": ""
+  "description": "",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cookie-parser": "^1.4.7",
+    "express-validator": "^7.3.2",
+    "jsonwebtoken": "^9.0.3"
+  }
 }

@@ -1,22 +1,26 @@
 import express from "express"
-import dotenv from 'dotenv'
 import morgan from 'morgan'
 import path from 'path'
 const app = express();
-dotenv.config()
 
 import authRoutes from './routes/authRoutes.js'
+import { dbConnection } from "./utils/db.js";
+import cookieParser from 'cookie-parser'
+import ENV from "./utils/env.js";
 
 const __dirname = path.resolve();
 
+
+
 app.use(express.json());
 app.use(express.static(path.join(__dirname, '../client/dist')))
+app.use(cookieParser())
 
-if (process.env.NODE_ENV === 'development') {
+if (ENV.NODE_ENV === 'development') {
   console.log(`Mode: development`);
   app.use(morgan('dev'))
 }
-if (process.env.NODE_ENV === 'production') {
+if (ENV.NODE_ENV === 'production') {
   console.log(`Mode: production`);
 }
 
@@ -29,7 +33,8 @@ app.get('/{*anything}', (req, res) => {
 
 
 
-const PORT = process.env.PORT || 3000;
+const PORT = ENV.PORT || 3000;
 app.listen(PORT, () => {
   console.log(`Server is listening on port ${PORT}`);
+  dbConnection();
 });

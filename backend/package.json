@@ -14,7 +14,9 @@
     "convochat": "file:..",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
-    "mongoose": "^9.13.6"
+    "mongoose": "^9.13.6",
+    "nodemailer": "^11.4.0",
+    "resend": "^6.51.2"
   },
   "devDependencies": {
     "morgan": "^1.12.1",
