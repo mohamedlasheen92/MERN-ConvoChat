@@ -31,3 +31,14 @@ export const signupValidator = [
 
   validatorMiddleware
 ]
+
+export const loginValidator = [
+  check("email")
+    .notEmpty().withMessage("Email is required.")
+    .isEmail().withMessage("Invalid Email."),
+  check('password')
+    .notEmpty().withMessage("Password is required."),
+
+  validatorMiddleware
+
+]
