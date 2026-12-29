@@ -4,6 +4,7 @@ import path from 'path'
 const app = express();
 
 import authRoutes from './routes/authRoutes.js'
+import messageRoutes from './routes/messageRoutes.js'
 import { dbConnection } from "./utils/db.js";
 import cookieParser from 'cookie-parser'
 import ENV from "./utils/env.js";
@@ -25,6 +26,7 @@ if (ENV.NODE_ENV === 'production') {
 }
 
 app.use('/api/auth', authRoutes);
+app.use('/api/messages', messageRoutes);
 
 app.get('/{*anything}', (req, res) => {
   console.log(req.params.anything);
